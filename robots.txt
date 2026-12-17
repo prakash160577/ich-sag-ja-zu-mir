@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://ich-sag-ja-zu-mir.de/sitemap.xml
