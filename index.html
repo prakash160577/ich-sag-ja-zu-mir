@@ -21,6 +21,7 @@
 <link rel="preload" href="/fonts/jost-latin-300-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/cormorant-garamond-latin-300-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/fonts/fonts.css">
+<script>document.documentElement.classList.add('js');</script>
 <style>
   :root {
     --sand: #F5EFE4;
@@ -465,6 +466,43 @@
     .about-visual { order: -1; }
     .about-frame { aspect-ratio: 4/3; }
   }
+
+  /* Sanft und gestaffelt einblenden beim Scrollen */
+  .js .reveal {
+    opacity: 0;
+    translate: 0 22px;
+    transition: opacity 0.9s ease var(--d, 0s), translate 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) var(--d, 0s);
+  }
+  .js .reveal.is-visible { opacity: 1; translate: 0 0; }
+  .js .book-card.reveal {
+    transition: opacity 0.9s ease var(--d, 0s), translate 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) var(--d, 0s),
+                transform 0.3s ease, box-shadow 0.3s ease;
+  }
+
+  /* Rückmeldung beim Antippen */
+  .btn, .book-link, .scroll-hint, .nav-link { -webkit-tap-highlight-color: transparent; }
+  .btn { position: relative; overflow: hidden; }
+  .btn:active { transform: translateY(0) scale(0.97); transition-duration: 0.12s; }
+  .schimmer {
+    position: absolute;
+    border-radius: 50%;
+    pointer-events: none;
+    background: radial-gradient(circle, rgba(245,239,228,0.45) 0%, rgba(196,135,90,0.28) 40%, transparent 70%);
+    transform: scale(0);
+    animation: schimmer 0.7s ease-out forwards;
+  }
+  @keyframes schimmer { to { transform: scale(1); opacity: 0; } }
+  .book-link { transition: opacity 0.2s, transform 0.15s ease; }
+  .book-link:active { transform: scale(0.96); opacity: 0.7; }
+  .scroll-hint { transition: transform 0.15s ease; }
+  .scroll-hint:active { transform: scale(0.95); }
+  .nav-link:active { color: var(--accent); }
+
+  @media (prefers-reduced-motion: reduce) {
+    .js .reveal { opacity: 1; translate: none; transition: none; }
+    .schimmer { display: none; }
+    .btn:active, .book-link:active, .scroll-hint:active { transform: none; }
+  }
 </style>
 </head>
 <body>
@@ -501,24 +539,24 @@
 
 <!-- QUOTE -->
 <section class="quote-section">
-  <p class="quote-text">
+  <p class="quote-text reveal">
     „Zwischen Reiz und Reaktion liegt ein Raum. In diesem Raum liegt unsere Freiheit und die Fähigkeit, unsere Antwort zu wählen."
   </p>
-  <p class="quote-source">Viktor Frankl</p>
+  <p class="quote-source reveal" style="--d:0.3s">Viktor Frankl</p>
 </section>
 
 <!-- BÜCHER -->
 <section class="books-section" id="buecher">
-  <span class="section-label">Die Buchreihe</span>
-  <h2 class="section-title">Unsere Bücher</h2>
-  <p class="section-intro">
+  <span class="section-label reveal">Die Buchreihe</span>
+  <h2 class="section-title reveal" style="--d:0.1s">Unsere Bücher</h2>
+  <p class="section-intro reveal" style="--d:0.2s">
     Jedes Buch nähert sich dem gleichen Ort auf einem anderen Weg. Kein Programm, keine Übungen — nur Selbstwahrnehmung.
   </p>
 
   <div class="books-grid">
 
     <!-- BUCH 01 – GEÄNDERTE ZUSAMMENFASSUNG -->
-    <div class="book-card">
+    <div class="book-card reveal">
       <div class="book-number">01</div>
       <span class="book-tag">Buch 1 – Mindfulness</span>
       <h3 class="book-title">Nur ein Moment</h3>
@@ -526,7 +564,7 @@
       <p class="book-desc">„Ich muss" ist die Lieblingsformel des Gehirns. Aber stimmt sie? Dieses Buch zeigt, warum fast jedes „Ich muss" eigentlich ein „Ich entscheide" ist — und was passiert, wenn du das merkst.</p>
     </div>
 
-    <div class="book-card">
+    <div class="book-card reveal" style="--d:0.18s">
       <div class="book-number">02</div>
       <span class="book-tag">Buch 2 – Innere Stille</span>
       <h3 class="book-title">Stille ist ein Raum in Dir</h3>
@@ -541,19 +579,19 @@
 <!-- KI-BEGLEITER -->
 <section class="chatbot-section" id="chatbot">
   <div class="chatbot-inner">
-    <div class="chatbot-icon">&#10022;</div>
-    <span class="section-label">Kostenloser KI-Begleiter</span>
-    <h2 class="section-title">Der Raum</h2>
-    <p class="chatbot-desc">
+    <div class="chatbot-icon reveal">&#10022;</div>
+    <span class="section-label reveal" style="--d:0.1s">Kostenloser KI-Begleiter</span>
+    <h2 class="section-title reveal" style="--d:0.2s">Der Raum</h2>
+    <p class="chatbot-desc reveal" style="--d:0.3s">
       „Der Raum" ist unser KI-Begleiter — gewachsen aus unseren beiden Büchern und aus dem Stoff, der in der ganzen Buchreihe steckt. Er stellt keine Diagnosen, gibt keine Ratschläge. Er begleitet dich still in den Moment, in dem du selbst weißt, was zu tun ist.
     </p>
-    <a href="https://der-raum.vercel.app" class="btn btn-primary" target="_blank">Den Raum betreten</a>
+    <div class="reveal" style="--d:0.45s"><a href="https://der-raum.vercel.app" class="btn btn-primary" target="_blank">Den Raum betreten</a></div>
   </div>
 </section>
 
 <!-- ABOUT -->
 <section class="about-section" id="ueber-uns">
-  <div class="about-text">
+  <div class="about-text reveal">
     <span class="section-label">Wer wir sind</span>
     <h2 class="section-title">Alice &amp; Andi</h2>
     <p class="about-body">
@@ -565,7 +603,7 @@
     <p class="about-names">Alice Wittchow &amp; Andi Kendlinger</p>
   </div>
 
-  <div class="about-visual">
+  <div class="about-visual reveal" style="--d:0.15s">
     <picture><source srcset="/img/alice-und-andi.webp" type="image/webp"><img src="/img/alice-und-andi.jpg" alt="Alice Wittchow und Andi Kendlinger" width="800" height="1210" loading="lazy" decoding="async" style="width:100%;display:block;border:1px solid rgba(181,149,106,0.2);height:auto;"></picture>
   </div>
 </section>
@@ -623,6 +661,45 @@
   </div>
   <p class="footer-copy">&#169; 2026 Alice Wittchow &amp; Andi Kendlinger · ich-sag-ja-zu-mir.de</p>
 </footer>
+
+<script>
+(function () {
+  var ruhig = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var elemente = document.querySelectorAll('.reveal');
+
+  // Abschnitte sanft einblenden, sobald sie ins Bild kommen
+  if (!ruhig && 'IntersectionObserver' in window) {
+    var beobachter = new IntersectionObserver(function (eintraege) {
+      eintraege.forEach(function (e) {
+        if (e.isIntersecting) {
+          e.target.classList.add('is-visible');
+          beobachter.unobserve(e.target);
+        }
+      });
+    }, { rootMargin: '0px 0px -8% 0px', threshold: 0.12 });
+    elemente.forEach(function (el) { beobachter.observe(el); });
+  } else {
+    elemente.forEach(function (el) { el.classList.add('is-visible'); });
+  }
+
+  // Warmer Schimmer beim Antippen der Buttons
+  if (!ruhig) {
+    document.querySelectorAll('.btn').forEach(function (btn) {
+      btn.addEventListener('pointerdown', function (ev) {
+        var r = btn.getBoundingClientRect();
+        var d = Math.max(r.width, r.height) * 2.2;
+        var s = document.createElement('span');
+        s.className = 'schimmer';
+        s.style.width = s.style.height = d + 'px';
+        s.style.left = (ev.clientX - r.left - d / 2) + 'px';
+        s.style.top = (ev.clientY - r.top - d / 2) + 'px';
+        btn.appendChild(s);
+        s.addEventListener('animationend', function () { s.remove(); });
+      });
+    });
+  }
+})();
+</script>
 
 </body>
 </html>
